@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Synchroniser avec le dépôt upstream
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.SYNC_FORK_TOKEN }}
         run: |
           gh api \
             --method POST \
