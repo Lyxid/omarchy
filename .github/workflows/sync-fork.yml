@@ -22,4 +22,4 @@ jobs:
             --method POST \
             -H "Accept: application/vnd.github+json" \
             /repos/${{ github.repository }}/merge-upstream \
-            -f branch="main"
+            -f branch="quattro"
