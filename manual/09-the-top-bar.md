@@ -64,6 +64,8 @@ Clicking an icon on the top bar opens a panel, which is a proper popup with slid
 | `Super + Ctrl + X` | Agents |
 | `Super + Ctrl + 1-9` | Toggle the nth panel in the right section |
 
+Bluetooth, Audio, Display, and Power are also in the Omarchy menu under _Setup > Hardware_, and Wi-Fi under _Setup > Network_, each for as long as its icon is on the bar.
+
 The panels aren't read-outs. They're where you actually do the thing:
 
 - **Audio** has a master volume slider, an output-device picker, and a per-app mixer, so you can turn down that one browser tab without touching everything else.
@@ -108,7 +110,7 @@ If sound keeps coming out of the laptop after headphones connect, pick them as t
 
 The Audio panel has three parts:
 
-- _OUTPUT_ has the volume, and every place sound can go: laptop speakers, headphones, a monitor over HDMI, a Bluetooth speaker. Click one to send everything there, including what's already playing.
+- _OUTPUT_ has the volume, and every place sound can go: laptop speakers, headphones, a monitor over HDMI, a Bluetooth speaker. Click one to send everything there, including what's already playing. AirPods with noise cancelling also show their battery and three listening modes here: _Noiseless_ blocks out the world, _Adaptive_ adjusts to it, and _Transparent_ lets it in.
 - _INPUT_ does the same for microphones.
 - _SOURCES_ lists each app that's making sound right now with a volume of its own, so you can turn down one browser tab or a game without touching the rest. It only shows up while something is playing.
 
