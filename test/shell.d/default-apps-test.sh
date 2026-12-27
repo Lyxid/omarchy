@@ -79,6 +79,7 @@ omarchy-pkg-add|omarchy-pkg-add-curated|omarchy-pkg-aur-add)
   case $package in
   chromium) command=chromium ;;
   firefox) command=firefox ;;
+  librewolf) command=librewolf ;;
   zen-browser-bin) command=zen-browser ;;
   cursor-bin) command=cursor ;;
   sublime-text-4) command=subl ;;
@@ -97,6 +98,7 @@ omarchy-install-browser)
   brave-origin) command=brave-origin ;;
   edge) command=microsoft-edge-stable ;;
   firefox) command=firefox ;;
+  librewolf) command=librewolf ;;
   zen) command=zen-browser ;;
   ladybird) command=ladybird ;;
   esac
@@ -164,7 +166,7 @@ SH
 
 # The real browser installer below calls the platform's post-install hook; on a
 # Mac with the platform package installed that would run, so answer it here.
-printf '#!/bin/bash\nexit 0\n' >"$mock_bin/omarchy-lifecycle-dispatch"
+ln -s omarchy-test-setup-call "$mock_bin/omarchy-lifecycle-dispatch"
 chmod +x "$mock_bin"/*
 
 export HOME="$test_home"
@@ -198,6 +200,7 @@ browser_cases=(
   'brave-origin brave-origin browser:brave-origin'
   'edge microsoft-edge-stable browser:edge'
   'firefox firefox browser:firefox'
+  'librewolf librewolf browser:librewolf'
   'zen zen-browser browser:zen'
   'ladybird ladybird browser:ladybird'
 )
@@ -295,6 +298,17 @@ grep -Fxq "sudo:install -m 644 -o root -g root -T $ROOT/default/firefox/policies
   fail "Firefox browser installer copies policies.json without following a destination symlink"
 [[ -e $installed_dir/firefox ]] || fail "Firefox browser installer marks firefox installed"
 pass "Firefox browser installer restores the complete Omarchy setup"
+
+: >"$install_log"
+: >"$setup_log"
+rm -f "$installed_dir/librewolf"
+OMARCHY_TEST_REAL_BROWSER_INSTALL=true omarchy-default-browser --install librewolf >/dev/null
+[[ $(<"$install_log") == "pkg:librewolf" ]] || fail "LibreWolf browser installer installs the package"
+[[ $(omarchy-default-browser) == "librewolf" ]] || fail "LibreWolf becomes the default after installation"
+OMARCHY_TEST_BROWSER_EXTENSIONS_STALE=true omarchy-default-browser librewolf
+[[ $(<"$setup_log") == "omarchy-lifecycle-dispatch:post-install librewolf" ]] ||
+  fail "LibreWolf runs its hook without Firefox policies or Chromium extensions" "$(<"$setup_log")"
+pass "LibreWolf keeps its own policies and runs its post-install hook"
 
 : >"$install_log"
 : >"$setup_log"
