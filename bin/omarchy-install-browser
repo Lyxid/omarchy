@@ -121,7 +121,7 @@ librewolf)
   echo "Installing LibreWolf..."
   omarchy-pkg-add librewolf || exit 1
 
-  browser_policy_setup_firefox_distribution /usr/lib/librewolf/distribution
+  # LibreWolf ships its own policies.json; don't replace it with Firefox's.
   setup_firefox_wayland
   omarchy-lifecycle-dispatch post-install librewolf
   announce_browser_installed "Librewolf"
